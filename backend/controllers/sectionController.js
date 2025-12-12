@@ -54,7 +54,7 @@ const listSections = async (req, res) => {
     const sections = await sectionModel.find({});
     res.json({ success: true, sections });
   } catch (error) {
-    console.log(error);
+
     res.json({ success: false, message: error.message });
   }
 };

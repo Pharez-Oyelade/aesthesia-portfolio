@@ -62,28 +62,27 @@ export function calculateInternationalShipping(country, weightInGrams) {
   return Math.ceil(shippingCost); // Round up to nearest naira
 }
 
-export async function getShippingRatesFromAPI(country, weightInGrams) {
-  try {
-    // Example using a shipping API (you can replace with your preferred service)
-    // This is a placeholder - replace with actual API integration
+// export async function getShippingRatesFromAPI(country, weightInGrams) {
+//   try {
+   
 
-    const response = await axios.post(
-      "https://api.shipping-service.com/rates",
-      {
-        origin: "NG", // Nigeria
-        destination: country,
-        weight: weightInGrams,
-        currency: "NGN",
-      }
-    );
+//     const response = await axios.post(
+//       "https://api.shipping-service.com/rates",
+//       {
+//         origin: "NG", // Nigeria
+//         destination: country,
+//         weight: weightInGrams,
+//         currency: "NGN",
+//       }
+//     );
 
-    return response.data.rates;
-  } catch (error) {
-    console.log("Shipping API error:", error);
-    // Fallback to flat rates
-    return calculateInternationalShipping(country, weightInGrams);
-  }
-}
+//     return response.data.rates;
+//   } catch (error) {
+
+//     // Fallback to flat rates
+//     return calculateInternationalShipping(country, weightInGrams);
+//   }
+// }
 
 export function isInternationalOrder(country) {
   return (

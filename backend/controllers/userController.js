@@ -80,7 +80,7 @@ const loginUser = async (req, res) => {
       });
     }
   } catch (error) {
-    console.log(error);
+
     res.json({
       success: false,
       message: error.message,
@@ -140,7 +140,7 @@ const registerUser = async (req, res) => {
       },
     });
   } catch (error) {
-    console.log(error);
+
     res.json({
       success: false,
       message: error.message,
@@ -196,7 +196,7 @@ const forgotPassword = async (req, res) => {
       });
       res.json({ success: true, message: "Reset link sent to your email" });
     } catch (error) {
-      console.log(error);
+
       res.json({
         success: false,
         message: "Failed to send reset email. Please try again",
@@ -256,7 +256,7 @@ const adminLogin = async (req, res) => {
       });
     }
   } catch (error) {
-    console.log(error);
+
     res.json({
       success: false,
       message: error.message,

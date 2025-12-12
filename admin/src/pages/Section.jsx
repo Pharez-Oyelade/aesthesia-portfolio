@@ -27,7 +27,7 @@ const Section = ({ token }) => {
         toast.error("Error fetching sections");
       }
     } catch (error) {
-      console.log(error);
+
       toast.error(error.message);
     }
   };
@@ -78,7 +78,7 @@ const Section = ({ token }) => {
         setLoading(false);
       }
     } catch (error) {
-      console.log(error);
+
       toast.error("Error adding section");
       setLoading(false);
     }

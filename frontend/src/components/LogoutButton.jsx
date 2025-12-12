@@ -11,7 +11,7 @@ const LogoutButton = () => {
         await logout();
         toast.success("Logged out successfully");
       } catch (error) {
-        console.log("Logout error:", error);
+
         toast.error("Logout failed. Please try again.");
       }
     }

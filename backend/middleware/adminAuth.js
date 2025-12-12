@@ -16,9 +16,12 @@ const adminAuth = async (req, res, next) => {
         message: "Not authorized, Login Again",
       });
     }
+
+    req.isAdmin = true;
+
     next();
   } catch (error) {
-    console.log(error);
+
     res.json({
       success: false,
       message: error.message,

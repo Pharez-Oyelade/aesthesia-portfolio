@@ -25,7 +25,7 @@ const optionalAuth = async (req, res, next) => {
     next();
   } catch (error) {
     // Invalid or expired token - treat as guest
-    console.log("Optional auth - invalid token, treating as guest:", error.message);
+
     req.isGuest = true;
     req.body.userId = null;
     next(); // Continue as guest instead of rejecting

@@ -29,7 +29,7 @@ const Wishlist = () => {
           setWishlist(response.data.wishData);
         }
       } catch (error) {
-        console.log(error);
+
         toast.error("Failed to update wishlist");
       }
     }

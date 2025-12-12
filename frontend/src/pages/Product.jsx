@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import { shopContext } from "../context/ShopContext";
 import { assets } from "../assets/assets";
 import RelatedProducts from "../components/RelatedProducts";
+import Alert from "../components/Alert";
 
 // import { RxCaretLeft } from "react-icons/rx";
 // import { RxCaretRight } from "react-icons/rx";
@@ -39,6 +40,10 @@ const Product = () => {
     sleeveLength: "",
   });
 
+
+  const [showAlert, setShowAlert] = useState(false);
+  const [alertHeading, setAlertHeading] = useState("");
+  const [alertMessage, setAlertMessage] = useState("");
   const [activeTab, setActiveTab] = useState("description");
   // const [isImageModal, setIsImageModal] = useState(false);
   // const [modalIndex, setModalIndex] = useState(0);
@@ -48,6 +53,10 @@ const Product = () => {
   //   window.addEventListener("keydown", handleEsc);
   //   return () => window.removeEventListener("keydown", handleEsc);
   // }, []);
+
+  const handleCloseAlert = () => {
+  setShowAlert(false);
+};
 
   const tabs = [
     {
@@ -129,7 +138,10 @@ const Product = () => {
       return;
     }
     if (!fitLength) {
-      alert("Please select a fit length");
+      // alert("Please select a fit length");
+      setShowAlert(true);
+      setAlertHeading("Select Fit Length");
+      setAlertMessage("Please select a fit length to continue");
       return;
     }
     // if (productData.length && productData.length.length > 0 && !length) {
@@ -159,7 +171,7 @@ const Product = () => {
   }
 
   return (
-    <div>
+    <div className="relative">
       <div className="bg-gradient-to-br from-white to-gray-100 min-h-screen py-10">
         <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8 md:p-12">
           <div className=" flex flex-col md:flex-row gap-12">
@@ -643,6 +655,11 @@ const Product = () => {
           </div>
         </div>
       )} */}
+     
+     {showAlert && (
+        <Alert heading={alertHeading} message={alertMessage} show={showAlert} onClose={handleCloseAlert} />
+      )}
+      
     </div>
   );
 };

@@ -59,7 +59,7 @@ const Orders = () => {
         setOrderData(allOrdersItem);
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 

@@ -96,7 +96,7 @@ class AuthService {
         await api.post("/api/user/logout");
       }
     } catch (error) {
-      console.log("Logout API error:", error);
+
       // Don't throw error - we still want to clear local tokens
     } finally {
       this.clearTokens();

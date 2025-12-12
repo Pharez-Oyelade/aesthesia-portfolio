@@ -41,7 +41,7 @@ const addToCart = async (req, res) => {
       message: "Item successfully added to cart",
     });
   } catch (error) {
-    console.log(error);
+
     res.json({
       success: false,
       message: error.message,
@@ -67,7 +67,7 @@ const updateCart = async (req, res) => {
       message: "Cart updated successfully",
     });
   } catch (error) {
-    console.log(error);
+
     res.json({
       success: false,
       message: error.message,
@@ -88,7 +88,7 @@ const getUserCart = async (req, res) => {
       cartData,
     });
   } catch (error) {
-    console.log(error);
+
     res.json({
       success: false,
       message: error.message,

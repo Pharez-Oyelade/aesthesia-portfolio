@@ -38,7 +38,7 @@ const Add = ({ token }) => {
         toast.error("Error fetching sections");
       }
     } catch (error) {
-      console.log(error);
+
       toast.error("Error fetching sections");
     }
   };

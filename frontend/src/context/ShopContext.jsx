@@ -219,9 +219,9 @@ const ShopContextProvider = (props) => {
 
       authService
         .logout()
-        .catch((err) => console.log("Background logout error:", err));
+        .catch(() => {});
     } catch (error) {
-      console.log("Logout error:", error);
+
       authService.clearTokens();
       setToken("");
       navigate("/login");
@@ -426,7 +426,7 @@ const ShopContextProvider = (props) => {
           }
         );
       } catch (error) {
-        console.log(error);
+
         toast.error(error.message);
       }
     }
@@ -498,7 +498,7 @@ const ShopContextProvider = (props) => {
           }
         );
       } catch (error) {
-        console.log(error);
+
         toast.error(error.message);
       }
     }
@@ -557,7 +557,7 @@ const ShopContextProvider = (props) => {
           setWishlist(response.data.wishData);
         }
       } catch (error) {
-        console.log(error);
+
         toast.error(error.message);
       }
     }
@@ -572,7 +572,7 @@ const ShopContextProvider = (props) => {
         toast.error(response.data.message);
       }
     } catch (error) {
-      console.log(error);
+
       toast.error(error.message);
     }
   };
@@ -588,7 +588,7 @@ const ShopContextProvider = (props) => {
         toast.error(response.data.message);
       }
     } catch (error) {
-      console.log(error);
+
       toast.error(error.message);
     }
   };
@@ -602,7 +602,7 @@ const ShopContextProvider = (props) => {
         toast.error(response.data.message);
       }
     } catch (error) {
-      console.log(error);
+
       if (error.response?.status !== 401) {
         toast.error(error.message);
       }
@@ -616,7 +616,7 @@ const ShopContextProvider = (props) => {
         setWishlist(response.data.wishData || []);
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -627,7 +627,7 @@ const ShopContextProvider = (props) => {
         setUserData(response.data.user);
       }
     } catch (error) {
-      console.log(error);
+
     }
   };
 
@@ -647,7 +647,7 @@ const ShopContextProvider = (props) => {
         return true;
       }
     } catch (error) {
-      console.log("Mailchimp subscription error:", error);
+
 
       // Handle specific error cases
       if (error.response?.data?.message) {

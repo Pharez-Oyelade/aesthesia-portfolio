@@ -1,174 +1,3 @@
-// import orderModel from "../models/orderModel.js";
-// import userModel from "../models/userModel.js";
-// import axios from "axios";
-// import { sendOrderConfirmationEmail } from "../services/emailService.js";
-// import { sendOrderStatusEmail } from "../services/emailService.js";
-// import { sendNewOrderAdminNotification } from "../services/emailService.js";
-
-// // Placing an order with cash on delivery
-
-// const placeOrder = async (req, res) => {
-//   let newOrder = null;
-//   try {
-//     const { userId, items, amount, address } = req.body;
-
-//     const orderData = {
-//       userId,
-//       items,
-//       address,
-//       amount,
-//       paymentMethod: "cod",
-//       payment: false,
-//       date: Date.now(),
-//     };
-
-//     newOrder = new orderModel(orderData);
-//     await newOrder.save();
-
-//     await userModel.findByIdAndUpdate(userId, { cartData: {} });
-
-//     // send order confirmation email
-//     try {
-//       const user = await userModel.findById(userId);
-//       if (user?.email) {
-//         await sendOrderConfirmationEmail({ to: user.email, order: newOrder });
-//       }
-//     } catch (error) {
-//       console.log(error);
-//     }
-//     res.json({ success: true, message: "Order Placed" });
-//   } catch (error) {
-//     console.log(error);
-//     res.json({ success: false, message: error.message });
-//   }
-
-//   try {
-//     await sendNewOrderAdminNotification({ order: newOrder });
-//   } catch (error) {
-//     console.log("Failed to send admin notification:", error.message);
-//   }
-// };
-
-// // Placing an order with payment gateway
-
-// const placeOrderPaystack = async (req, res) => {
-//   try {
-//     const { userId, items, amount, address, reference } = req.body;
-
-//     // Verify payment with Paystack
-//     const paystackRes = await axios.get(
-//       `https://api.paystack.co/transaction/verify/${reference}`,
-//       {
-//         headers: {
-//           Authorization: `Bearer ${process.env.PAYSTACK_SECRET_KEY}`,
-//         },
-//       }
-//     );
-
-//     if (
-//       paystackRes.data.status &&
-//       paystackRes.data.data.status === "success" &&
-//       paystackRes.data.data.amount === amount * 100 // Paystack amount in kobo
-//     ) {
-//       const orderData = {
-//         userId,
-//         items,
-//         address,
-//         amount,
-//         paymentMethod: "paystack",
-//         payment: true,
-//         date: Date.now(),
-//       };
-
-//       const newOrder = new orderModel(orderData);
-//       await newOrder.save();
-//       await userModel.findByIdAndUpdate(userId, { cartData: {} });
-
-//       // send order confirmation email
-//       try {
-//         const user = await userModel.findById(userId);
-//         if (user?.email) {
-//           await sendOrderConfirmationEmail({ to: user.email, order: newOrder });
-//         }
-//       } catch (error) {
-//         console.log(error);
-//       }
-
-//       try {
-//         await sendNewOrderAdminNotification({ order: newOrder });
-//       } catch (error) {
-//         console.log("Failed to send admin notification:", error.message);
-//       }
-
-//       return res.json({ success: true, message: "Order Placed" });
-//     } else {
-//       return res.json({
-//         success: false,
-//         message: "Payment verification failed",
-//       });
-//     }
-//   } catch (error) {
-//     console.log(error);
-//     res.json({ success: false, message: error.message });
-//   }
-// };
-
-// // Getting all orders for admin
-// const allOrders = async (req, res) => {
-//   try {
-//     const orders = await orderModel.find({});
-//     res.json({ success: true, orders });
-//   } catch (error) {
-//     console.log(error);
-//     res.json({ success: false, message: error.message });
-//   }
-// };
-
-// // User Order Data
-// const userOrders = async (req, res) => {
-//   try {
-//     const { userId } = req.body;
-
-//     const orders = await orderModel.find({ userId });
-//     res.json({ success: true, orders });
-//   } catch (error) {
-//     console.log(error);
-//     res.json(error.message);
-//   }
-// };
-
-// // update order status from admin
-// const updateStatus = async (req, res) => {
-//   try {
-//     const { orderId, status } = req.body;
-
-//     await orderModel.findByIdAndUpdate(orderId, { status });
-
-//     // send order status email
-//     try {
-//       const order = await orderModel.findById(orderId);
-//       if (order?.userId) {
-//         const user = await userModel.findById(order.userId);
-//         if (user?.email) {
-//           await sendOrderStatusEmail({
-//             to: user.email,
-//             orderId,
-//             newStatus: status,
-//           });
-//         }
-//       }
-//     } catch (error) {
-//       console.log(error);
-//     }
-//     res.json({ success: true, message: "Status Updated" });
-//   } catch (error) {
-//     console.log(error);
-//     res.json(error.message);
-//   }
-// };
-
-// export { placeOrder, placeOrderPaystack, allOrders, userOrders, updateStatus };
-
 import orderModel from "../models/orderModel.js";
 import userModel from "../models/userModel.js";
 import axios from "axios";
@@ -231,7 +60,7 @@ const placeOrder = async (req, res) => {
       try {
         await userModel.findByIdAndUpdate(userId, { cartData: {} });
       } catch (error) {
-        console.error("Error clearing cart:", error.message);
+
         // Don't fail the order if cart clearing fails
       }
     }
@@ -250,7 +79,7 @@ const placeOrder = async (req, res) => {
         }
       }
     } catch (emailError) {
-      console.error("Email error:", emailError.message);
+
       // Don't fail the order if email fails
     }
 
@@ -260,10 +89,10 @@ const placeOrder = async (req, res) => {
     try {
       await sendNewOrderAdminNotification({ order: newOrder });
     } catch (error) {
-      console.error("Failed to send admin notification:", error.message);
+
     }
   } catch (error) {
-    console.error("Order placement error:", error);
+
     res.json({
       success: false,
       message: "Failed to place order. Please try again.",
@@ -307,7 +136,7 @@ const placeOrderPaystack = async (req, res) => {
     });
 
     if (existingOrder) {
-      console.log(`Duplicate order attempt with reference: ${reference}`);
+
       return res.json({
         success: true,
         message: "Order already processed",
@@ -334,10 +163,7 @@ const placeOrderPaystack = async (req, res) => {
         break; // Success, exit retry loop
       } catch (error) {
         lastError = error;
-        console.error(
-          `Paystack verification attempt ${attempt} failed:`,
-          error.message
-        );
+
 
         if (attempt < MAX_RETRIES) {
           // Wait before retrying
@@ -350,9 +176,7 @@ const placeOrderPaystack = async (req, res) => {
 
     // If all retries failed
     if (!paystackRes) {
-      console.error(
-        `All verification attempts failed for reference: ${reference}`
-      );
+
       return res.json({
         success: false,
         message:
@@ -385,9 +209,7 @@ const placeOrderPaystack = async (req, res) => {
     const paidAmount = paymentData.amount;
 
     if (paidAmount !== expectedAmount) {
-      console.error(
-        `Amount mismatch! Expected: ${expectedAmount}, Paid: ${paidAmount}`
-      );
+
       return res.json({
         success: false,
         message: "Payment amount mismatch. Please contact support.",
@@ -438,7 +260,7 @@ const placeOrderPaystack = async (req, res) => {
       try {
         await userModel.findByIdAndUpdate(userId, { cartData: {} });
       } catch (error) {
-        console.error("Error clearing cart:", error.message);
+
         // Don't fail the order if cart clearing fails
       }
     }
@@ -457,7 +279,7 @@ const placeOrderPaystack = async (req, res) => {
         }
       }
     } catch (emailError) {
-      console.error("Email error:", emailError.message);
+
       // Don't fail the order if email fails
     }
 
@@ -472,10 +294,10 @@ const placeOrderPaystack = async (req, res) => {
     try {
       await sendNewOrderAdminNotification({ order: newOrder });
     } catch (error) {
-      console.error("Failed to send admin notification:", error.message);
+
     }
   } catch (error) {
-    console.error("Order processing error:", error);
+
 
     // Check if it's a network error
     if (error.code === "ECONNABORTED" || error.code === "ETIMEDOUT") {
@@ -501,7 +323,7 @@ const allOrders = async (req, res) => {
     const orders = await orderModel.find({}).sort({ date: -1 });
     res.json({ success: true, orders });
   } catch (error) {
-    console.error("Fetch orders error:", error);
+
     res.json({ success: false, message: "Failed to fetch orders" });
   }
 };
@@ -518,7 +340,7 @@ const userOrders = async (req, res) => {
     const orders = await orderModel.find({ userId }).sort({ date: -1 });
     res.json({ success: true, orders });
   } catch (error) {
-    console.error("Fetch user orders error:", error);
+
     res.json({ success: false, message: "Failed to fetch orders" });
   }
 };
@@ -562,12 +384,12 @@ const updateStatus = async (req, res) => {
         }
       }
     } catch (emailError) {
-      console.error("Email error:", emailError.message);
+
     }
 
     res.json({ success: true, message: "Status updated successfully" });
   } catch (error) {
-    console.error("Update status error:", error);
+
     res.json({ success: false, message: "Failed to update status" });
   }
 };

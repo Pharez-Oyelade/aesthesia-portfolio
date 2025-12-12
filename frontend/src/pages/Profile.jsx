@@ -28,7 +28,7 @@ const Profile = () => {
           setUser(res.data.user);
         }
       } catch (err) {
-        console.log(err);
+
       }
       setLoading(false);
     };

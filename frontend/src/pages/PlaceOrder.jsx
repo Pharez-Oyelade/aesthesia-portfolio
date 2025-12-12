@@ -7,8 +7,7 @@ import axios from "axios";
 import { toast } from "react-toastify";
 import { Link } from "react-router-dom";
 
-// const PAYSTACK_PUBLIC_KEY = "pk_test_c4b2eb84f0a0f617c83c345b25ba357a5169a821";
-const PAYSTACK_PUBLIC_KEY = "pk_live_65339f2e907214cfc666681ca71100b0c0d4d5ea ";
+const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY;
 
 const PlaceOrder = () => {
   const [method, setMethod] = useState("paystack");
@@ -198,14 +197,14 @@ const PlaceOrder = () => {
       if (key === "country") {
         const countryValue = selectedCountry || formData.country;
         if (!countryValue || countryValue.toString().trim() === "") {
-          console.log("Missing field: country", countryValue);
+
           return false;
         }
         continue;
       }
 
       if (!formData[key] || formData[key].toString().trim() === "") {
-        console.log("Missing field:", key, formData[key]); // Debug log
+
         return false;
       }
     }
@@ -218,7 +217,7 @@ const PlaceOrder = () => {
       const hasSelected =
         selectedLocation && selectedLocation.toString().trim() !== "";
       if (!hasTyped && !hasSelected) {
-        console.log("Missing delivery location"); // Debug log
+
         return false;
       }
     }

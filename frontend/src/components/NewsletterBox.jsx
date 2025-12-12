@@ -25,7 +25,7 @@ const NewsletterBox = () => {
     // Use user's name if logged in, otherwise empty string
     const name = token ? userData.name : "";
 
-    console.log("Subscribing to newsletter:", { email, name, token: !!token });
+
 
     const success = await subscribeToMailchimp(email, name);
 

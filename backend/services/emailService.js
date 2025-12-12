@@ -430,7 +430,7 @@ function orderStatusTemplate(orderId, newStatus) {
               </td>
             </tr>
 
-            <!-- Order Timeline (if applicable) -->
+            <!-- Order Timeline -->
             ${
               newStatus.toLowerCase() !== "cancelled"
                 ? `
@@ -442,6 +442,7 @@ function orderStatusTemplate(orderId, newStatus) {
                     <td style="width: 30px; vertical-align: top; padding-top: 4px;">
                       <div style="width: 20px; height: 20px; border-radius: 50%; background: ${
                         newStatus.toLowerCase() === "processing" ||
+                        newStatus.toLowerCase() === "processed" ||
                         newStatus.toLowerCase() === "shipped" ||
                         newStatus.toLowerCase() === "delivered"
                           ? "#10b981"

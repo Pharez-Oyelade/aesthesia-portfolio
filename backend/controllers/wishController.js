@@ -31,7 +31,7 @@ const addToWishlist = async (req, res) => {
       });
     }
   } catch (error) {
-    console.log(error);
+
     res.json({ success: false, message: error.message });
   }
 };
@@ -47,7 +47,7 @@ const getUserWishlist = async (req, res) => {
     if (!user) return res.json({ success: false, message: "User not found" });
     res.json({ success: true, wishData: user.wishData || [] });
   } catch (error) {
-    console.log(error);
+
     res.json({ success: false, message: error.message });
   }
 };
